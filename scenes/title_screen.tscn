@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://fyvg3pxq1k1m"]
+
+[ext_resource type="Script" uid="uid://be2wbjdlpnk74" path="res://scripts/title_screen.gd" id="1_fgkus"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1a2ex"]
+font_size = 60
+font_color = Color(0.0023161047, 0.011764706, 0.0059234495, 1)
+
+[node name="TitleScreen" type="Control" unique_id=1110203940]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fgkus")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1414059740]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.75468254, 1, 0.7842631, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1667259417]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=842704782]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=339307760]
+layout_mode = 2
+text = "KUTITAP"
+label_settings = SubResource("LabelSettings_1a2ex")
+
+[node name="PlayButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1905670503]
+layout_mode = 2
+text = "PLAY"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
