@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://n5ameic27cg3" path="res://scripts/cutscene_1.gd" id="1_6ds4i"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_6ds4i"]
+font_size = 50
+
 [node name="Cutscene1" type="Control" unique_id=781840363]
 layout_mode = 3
 anchors_preset = 15
@@ -34,6 +37,13 @@ layout_mode = 2
 [node name="DecemberLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1921552589]
 layout_mode = 2
 text = "DECEMBER"
+label_settings = SubResource("LabelSettings_6ds4i")
+horizontal_alignment = 1
+
+[node name="ClickAnywhereText" type="Label" parent="CenterContainer/VBoxContainer" unique_id=2029128226]
+layout_mode = 2
+text = "[click anywhere to continue]"
+horizontal_alignment = 1
 
 [node name="continueBtn" type="Button" parent="." unique_id=97463374]
 modulate = Color(1, 1, 1, 0.14509805)
@@ -44,11 +54,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_disabled_color = Color(16.638432, 16.638432, 16.638432, 0.5019608)
 theme_override_colors/icon_normal_color = Color(1, 1, 1, 0.30980393)
 theme_override_colors/icon_focus_color = Color(1, 1, 1, 0.40784314)
 theme_override_colors/icon_pressed_color = Color(1, 1, 1, 0.32156864)
 theme_override_colors/icon_hover_color = Color(1, 1, 1, 0.3882353)
 theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 0.32156864)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 0.4)
+text = "continue
+"
 
 [connection signal="pressed" from="continueBtn" to="." method="_on_continue_btn_pressed"]

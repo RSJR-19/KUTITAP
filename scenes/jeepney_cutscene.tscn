@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://cugaa2yjjfie"]
+
+[ext_resource type="Script" uid="uid://sh6gdirhn125" path="res://scripts/jeepney_cutscene.gd" id="1_533un"]
+[ext_resource type="Texture2D" uid="uid://w456ixc1y2i" path="res://assets/SKY.jpg" id="2_sfa64"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g0nbk"]
+
+[sub_resource type="Theme" id="Theme_533un"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sfa64"]
+
+[node name="JeepneyCutscene" type="Control" unique_id=2031296835]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_533un")
+metadata/_edit_use_anchors_ = true
+
+[node name="Background" type="TextureRect" parent="." unique_id=825323641]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_sfa64")
+metadata/_edit_use_anchors_ = true
+
+[node name="Jeepney" type="AnimatedSprite2D" parent="." unique_id=1191873975]
+position = Vector2(281, 222)
+sprite_frames = SubResource("SpriteFrames_g0nbk")
+
+[node name="PanelContainer" type="Control" parent="." unique_id=1296629198]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 144.0
+offset_top = 480.0
+offset_right = 1066.0
+offset_bottom = 609.0
+
+[node name="ColorRect" type="ColorRect" parent="PanelContainer" unique_id=2056433321]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = 4.0
+offset_right = -1.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="storyText" type="Label" parent="PanelContainer/ColorRect" unique_id=1393916003]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.0007476127, 0.012617188, 0.0021787286, 1)
+text = "I always liked Christmas Season"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="PanelContainer/ColorRect" unique_id=991773510]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_533un")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_sfa64")
+
+[connection signal="pressed" from="PanelContainer/ColorRect/Button" to="." method="_on_button_pressed"]
