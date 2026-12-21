@@ -23,4 +23,4 @@ func _on_button_pressed() -> void:
 	if counter < len(story_texts):
 		display_message()
 	else:
-		storyText.text = ""
+		get_tree().change_scene_to_file("res://scenes/town.tscn")

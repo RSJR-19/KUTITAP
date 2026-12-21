@@ -104,14 +104,14 @@ position = Vector2(636.00006, 481.00003)
 rotation = 9.6268974e-05
 scale = Vector2(5.3344007, 2.6837301)
 sprite_frames = SubResource("SpriteFrames_u7i4e")
-frame_progress = 0.4424195
+frame_progress = 0.27436402
 
 [node name="Jeepney" type="AnimatedSprite2D" parent="." unique_id=1191873975]
 texture_filter = 1
 position = Vector2(687.99994, 249)
 scale = Vector2(2.5878904, 2.6875)
 sprite_frames = SubResource("SpriteFrames_sfa64")
-frame_progress = 0.87109256
+frame_progress = 0.70303875
 
 [node name="PanelContainer" type="Control" parent="." unique_id=1296629198]
 layout_mode = 1
