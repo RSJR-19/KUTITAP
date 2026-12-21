@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://sh6gdirhn125" path="res://scripts/jeepney_cutscene.gd" id="1_533un"]
 [ext_resource type="Texture2D" uid="uid://bc0wtkdri3jd3" path="res://assets/JEEPNEY_FRAMES.png" id="2_533un"]
-[ext_resource type="Texture2D" uid="uid://c6yn7v7xpmbiv" path="res://assets/road_sheet.png" id="2_sfa64"]
+[ext_resource type="Texture2D" uid="uid://lnnsc5y0budf" path="res://assets/ROAD_SPRITE.png" id="2_sfa64"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_stc2h"]
 atlas = ExtResource("2_sfa64")
@@ -99,18 +99,19 @@ color = Color(1, 0.6640521, 0.29522765, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="Road" type="AnimatedSprite2D" parent="." unique_id=1393005401]
-position = Vector2(645.00006, 382.00003)
+texture_filter = 1
+position = Vector2(636.00006, 481.00003)
 rotation = 9.6268974e-05
-scale = Vector2(5.0361323, 1.833984)
+scale = Vector2(5.3344007, 2.6837301)
 sprite_frames = SubResource("SpriteFrames_u7i4e")
-frame_progress = 0.83319175
+frame_progress = 0.4424195
 
 [node name="Jeepney" type="AnimatedSprite2D" parent="." unique_id=1191873975]
 texture_filter = 1
-position = Vector2(650, 299)
-scale = Vector2(2.1914063, 2.4375)
+position = Vector2(687.99994, 249)
+scale = Vector2(2.5878904, 2.6875)
 sprite_frames = SubResource("SpriteFrames_sfa64")
-frame_progress = 0.8888839
+frame_progress = 0.87109256
 
 [node name="PanelContainer" type="Control" parent="." unique_id=1296629198]
 layout_mode = 1

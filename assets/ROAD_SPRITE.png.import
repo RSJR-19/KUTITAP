@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6yn7v7xpmbiv"
-path="res://.godot/imported/road_sheet.png-7faaf9d45807b62d849c936ceaa41d70.ctex"
+uid="uid://lnnsc5y0budf"
+path="res://.godot/imported/ROAD_SPRITE.png-337d916440b0458d0dd36f7316c1cb85.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/road_sheet.png"
-dest_files=["res://.godot/imported/road_sheet.png-7faaf9d45807b62d849c936ceaa41d70.ctex"]
+source_file="res://assets/ROAD_SPRITE.png"
+dest_files=["res://.godot/imported/ROAD_SPRITE.png-337d916440b0458d0dd36f7316c1cb85.ctex"]
 
 [params]
 

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dyhs8op1ucse"]
+
+[node name="Town" type="Node2D" unique_id=1217306569]
+
+[node name="world" type="Node2D" parent="." unique_id=698083926]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="world" unique_id=1211455885]
+
+[node name="Houses" type="Node2D" parent="world" unique_id=1197181056]
+
+[node name="Decorations" type="Node2D" parent="world" unique_id=580760718]
+
+[node name="Jeepney" type="Node2D" parent="." unique_id=745014439]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=917753552]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1268925836]
