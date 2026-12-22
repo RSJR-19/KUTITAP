@@ -9,6 +9,11 @@ extends Node2D
 @onready var jeepney_stop = $JeepneyStop
 @onready var jeepney_camera: Camera2D =  $Jeepney/JeepneyCamera
 @onready var player_camera: Camera2D = $Player/PlayerCam
+@onready var jeepney_out = $JeepneyOut
+
+func zoomCamera(camera: Camera2D, new_value:float, speed:float = 1.0) -> void:
+	var camera_tween = create_tween()
+	camera_tween.tween_property(camera, 'zoom', Vector2(new_value, new_value), speed).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 func _ready() -> void:
 	jeepney_camera.make_current()
@@ -19,12 +24,13 @@ func _ready() -> void:
 	await arrival_sequence()
 	
 func arrival_sequence() -> void:
+	zoomCamera(jeepney_camera,5.0, 2.0)
 	var jeep_tween = create_tween()
 	
 	jeep_tween.set_trans(Tween.TRANS_SINE)
 	jeep_tween.set_ease(Tween.EASE_OUT)
 	
-	jeep_tween.tween_property(jeep, 'global_position', Vector2(500, 80), 3.0)
+	jeep_tween.tween_property(jeep, 'global_position', jeepney_stop.global_position, 3.0)
 	
 	await jeep_tween.finished
 	jeepSprite.pause()
@@ -37,6 +43,7 @@ func arrival_sequence() -> void:
 	await get_tree().create_timer(1.2).timeout
 	
 	playerSprite.play("Front_walk")
+	zoomCamera(player_camera, 2.5)
 	var player_tween = create_tween()
 	
 	player_tween.set_trans(Tween.TRANS_SINE)
@@ -46,6 +53,15 @@ func arrival_sequence() -> void:
 	
 	await player_tween.finished
 	playerSprite.pause()
+	jeepSprite.play()
+	
+	var jeepney_out_tween = create_tween()
+	
+	jeepney_out_tween.tween_property(jeep, 'global_position', jeepney_out.global_position, 3.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	
+	await jeepney_out_tween.finished
+	
+	
 	
 	
 	
