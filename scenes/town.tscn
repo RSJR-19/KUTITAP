@@ -62,6 +62,22 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvrjk"]
+atlas = ExtResource("13_icc4n")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qflhy"]
+atlas = ExtResource("13_icc4n")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f72b0"]
+atlas = ExtResource("13_icc4n")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5qoex"]
+atlas = ExtResource("13_icc4n")
+region = Rect2(96, 96, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ie20d"]
 atlas = ExtResource("13_icc4n")
 region = Rect2(0, 0, 32, 32)
@@ -94,8 +110,41 @@ region = Rect2(64, 32, 32, 32)
 atlas = ExtResource("13_icc4n")
 region = Rect2(96, 32, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6ipg"]
+atlas = ExtResource("13_icc4n")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qite"]
+atlas = ExtResource("13_icc4n")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oej6q"]
+atlas = ExtResource("13_icc4n")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ydesw"]
+atlas = ExtResource("13_icc4n")
+region = Rect2(96, 64, 32, 32)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_55swn"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uvrjk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qflhy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f72b0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5qoex")
+}],
+"loop": 1,
+"name": &"Back_walk",
+"speed": 12.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ie20d")
@@ -128,6 +177,23 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Left_Side_walk",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s6ipg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8qite")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oej6q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ydesw")
+}],
+"loop": 1,
+"name": &"Right_Side_walk",
 "speed": 12.0
 }]
 
@@ -239,8 +305,18 @@ zoom = Vector2(5, 5)
 offset_right = 40.0
 offset_bottom = 23.0
 
+[node name="Joystick" type="VirtualJoystick" parent="UI" unique_id=969253013]
+offset_left = 67.0
+offset_top = 613.0
+offset_right = 107.0
+offset_bottom = 653.0
+action_left = &"left"
+action_right = &"right"
+action_up = &"up"
+action_down = &"down"
+
 [node name="PlayerLanding" type="Marker2D" parent="." unique_id=513638735]
-position = Vector2(445, 156)
+position = Vector2(447, 161)
 
 [node name="JeepneyStop" type="Marker2D" parent="." unique_id=1212203376]
 position = Vector2(517, 67)
@@ -249,4 +325,4 @@ position = Vector2(517, 67)
 position = Vector2(450, 70)
 
 [node name="JeepneyOut" type="Marker2D" parent="." unique_id=2069806447]
-position = Vector2(1564, 81)
+position = Vector2(1416, 69)

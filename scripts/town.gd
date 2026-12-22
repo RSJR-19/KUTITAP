@@ -10,10 +10,12 @@ extends Node2D
 @onready var jeepney_camera: Camera2D =  $Jeepney/JeepneyCamera
 @onready var player_camera: Camera2D = $Player/PlayerCam
 @onready var jeepney_out = $JeepneyOut
+@onready var joystick = $UI/Joystick
 
 func zoomCamera(camera: Camera2D, new_value:float, speed:float = 1.0) -> void:
 	var camera_tween = create_tween()
 	camera_tween.tween_property(camera, 'zoom', Vector2(new_value, new_value), speed).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	
 
 func _ready() -> void:
 	jeepney_camera.make_current()
@@ -22,6 +24,23 @@ func _ready() -> void:
 	objective_label.hide()
 	
 	await arrival_sequence()
+	print('finished')
+	
+func _process(delta: float) -> void:
+	var dir = Input.get_vector('left', 'right', 'up', 'down')
+	player.global_position += dir * 100 * delta
+	
+	if dir != Vector2.ZERO:
+		if abs(dir.x) > abs(dir.y):
+			if (dir.x > 0):
+				playerSprite.play("Right_Side_walk")
+			else:
+				playerSprite.play("Left_Side_walk")
+		else:
+			if (dir.y > 0):
+				playerSprite.play("Front_walk")
+			else:
+				playerSprite.play("Back_walk")
 	
 func arrival_sequence() -> void:
 	zoomCamera(jeepney_camera,5.0, 2.0)
@@ -43,7 +62,7 @@ func arrival_sequence() -> void:
 	await get_tree().create_timer(1.2).timeout
 	
 	playerSprite.play("Front_walk")
-	zoomCamera(player_camera, 2.5)
+	zoomCamera(player_camera, 2.25)
 	var player_tween = create_tween()
 	
 	player_tween.set_trans(Tween.TRANS_SINE)
