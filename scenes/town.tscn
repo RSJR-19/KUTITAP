@@ -26,6 +26,36 @@ texture = ExtResource("1_gt07c")
 [sub_resource type="TileSet" id="TileSet_vaf5k"]
 sources/0 = SubResource("TileSetAtlasSource_a51mt")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_icc4n"]
+size = Vector2(159, 101)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b0eaf"]
+size = Vector2(170, 101.375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i0mj0"]
+size = Vector2(170, 102)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b00ts"]
+size = Vector2(173, 87)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2dnfj"]
+size = Vector2(133, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ie20d"]
+size = Vector2(10, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_55swn"]
+size = Vector2(24, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0havn"]
+size = Vector2(123, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8m6oo"]
+radius = 64.12488
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uutfq"]
+size = Vector2(210, 153)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_b0eaf"]
 atlas = ExtResource("12_icc4n")
 region = Rect2(0, 0, 68, 48)
@@ -198,6 +228,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ckatl"]
+size = Vector2(21, 15)
 
 [node name="Town" type="Node2D" unique_id=1217306569]
 script = ExtResource("1_f2a5t")
@@ -211,79 +242,212 @@ tile_set = SubResource("TileSet_vaf5k")
 
 [node name="Houses" type="Node2D" parent="world" unique_id=1197181056]
 
-[node name="playerHouse" type="Sprite2D" parent="world/Houses" unique_id=1321081708]
+[node name="playerHouse" type="StaticBody2D" parent="world/Houses" unique_id=532401363]
+position = Vector2(197, 554)
+collision_layer = 2
+
+[node name="sprite2d" type="Sprite2D" parent="world/Houses/playerHouse" unique_id=1321081708]
 texture_filter = 1
-position = Vector2(192, 562)
 scale = Vector2(1.3125, 1.2916666)
 texture = ExtResource("3_eruj1")
+metadata/_edit_lock_ = true
 
-[node name="neighbourA" type="Sprite2D" parent="world/Houses" unique_id=1322989428]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="world/Houses/playerHouse" unique_id=1828070092]
+position = Vector2(0.5, -2.5)
+shape = SubResource("RectangleShape2D_icc4n")
+metadata/_edit_lock_ = true
+
+[node name="neighbourA" type="StaticBody2D" parent="world/Houses" unique_id=1469407514]
+position = Vector2(671, 555)
+collision_layer = 2
+
+[node name="sprite2d" type="Sprite2D" parent="world/Houses/neighbourA" unique_id=1322989428]
 texture_filter = 1
-position = Vector2(675, 565)
 scale = Vector2(1.3984373, 1.34375)
 texture = ExtResource("4_1jyyf")
+metadata/_edit_lock_ = true
 
-[node name="neighbourA2" type="Sprite2D" parent="world/Houses" unique_id=367045378]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="world/Houses/neighbourA" unique_id=1935404643]
+position = Vector2(1, -3)
+shape = SubResource("RectangleShape2D_b0eaf")
+metadata/_edit_lock_ = true
+
+[node name="neighbourA2" type="StaticBody2D" parent="world/Houses" unique_id=286864978]
+position = Vector2(607, -68)
+collision_layer = 2
+
+[node name="sprite2d" type="Sprite2D" parent="world/Houses/neighbourA2" unique_id=407013973]
 texture_filter = 1
-position = Vector2(454.00006, -89.00006)
 scale = Vector2(1.3984373, 1.34375)
 texture = ExtResource("4_1jyyf")
+metadata/_edit_lock_ = true
 
-[node name="neighbourB" type="Sprite2D" parent="world/Houses" unique_id=1068909480]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="world/Houses/neighbourA2" unique_id=1775002792]
+position = Vector2(1, 2)
+shape = SubResource("RectangleShape2D_b0eaf")
+metadata/_edit_lock_ = true
+
+[node name="neighbourB" type="StaticBody2D" parent="world/Houses" unique_id=1885354428]
+position = Vector2(996, 557)
+collision_layer = 2
+
+[node name="sprite2d" type="Sprite2D" parent="world/Houses/neighbourB" unique_id=1381033620]
 texture_filter = 1
-position = Vector2(1003.00006, 563)
 scale = Vector2(1.3984373, 1.34375)
 texture = ExtResource("5_v3ani")
+metadata/_edit_lock_ = true
 
-[node name="neighbourB2" type="Sprite2D" parent="world/Houses" unique_id=389485646]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="world/Houses/neighbourB" unique_id=519118904]
+position = Vector2(1, -2.5)
+shape = SubResource("RectangleShape2D_b0eaf")
+metadata/_edit_lock_ = true
+
+[node name="neighbourB2" type="StaticBody2D" parent="world/Houses" unique_id=1661764729]
+position = Vector2(350, -71)
+collision_layer = 2
+
+[node name="sprite2d" type="Sprite2D" parent="world/Houses/neighbourB2" unique_id=1047808914]
 texture_filter = 1
-position = Vector2(201.00006, -91.00006)
 scale = Vector2(1.3984373, 1.34375)
 texture = ExtResource("5_v3ani")
+metadata/_edit_lock_ = true
 
-[node name="neighbourC" type="Sprite2D" parent="world/Houses" unique_id=1718951233]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="world/Houses/neighbourB2" unique_id=1751889979]
+position = Vector2(1, 2)
+shape = SubResource("RectangleShape2D_b0eaf")
+metadata/_edit_lock_ = true
+
+[node name="neighbourC" type="StaticBody2D" parent="world/Houses" unique_id=422688764]
+position = Vector2(674, 378)
+collision_layer = 2
+
+[node name="sprite2d" type="Sprite2D" parent="world/Houses/neighbourC" unique_id=1496202985]
 texture_filter = 1
-position = Vector2(669, 360)
 scale = Vector2(1.3984373, 1.34375)
 texture = ExtResource("6_5q1rr")
+metadata/_edit_lock_ = true
 
-[node name="neighbourD" type="Sprite2D" parent="world/Houses" unique_id=2084287949]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="world/Houses/neighbourC" unique_id=575955367]
+position = Vector2(1, -2.5)
+shape = SubResource("RectangleShape2D_b0eaf")
+metadata/_edit_lock_ = true
+
+[node name="neighbourC2" type="StaticBody2D" parent="world/Houses" unique_id=2120594495]
+position = Vector2(75, -72)
+collision_layer = 2
+
+[node name="sprite2d" type="Sprite2D" parent="world/Houses/neighbourC2" unique_id=1975548642]
 texture_filter = 1
-position = Vector2(670, 160)
+scale = Vector2(1.3984373, 1.34375)
+texture = ExtResource("6_5q1rr")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="world/Houses/neighbourC2" unique_id=1376507672]
+position = Vector2(1, 2)
+shape = SubResource("RectangleShape2D_b0eaf")
+metadata/_edit_lock_ = true
+
+[node name="neighbourD" type="StaticBody2D" parent="world/Houses" unique_id=142882574]
+position = Vector2(674, 170)
+collision_layer = 2
+
+[node name="sprite2d" type="Sprite2D" parent="world/Houses/neighbourD" unique_id=187541712]
+texture_filter = 1
 scale = Vector2(1.3984373, 1.34375)
 texture = ExtResource("7_po04c")
+metadata/_edit_lock_ = true
 
-[node name="neighbourE" type="Sprite2D" parent="world/Houses" unique_id=305773333]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="world/Houses/neighbourD" unique_id=1258435870]
+position = Vector2(1, -2)
+shape = SubResource("RectangleShape2D_i0mj0")
+metadata/_edit_lock_ = true
+
+[node name="neighbourE" type="StaticBody2D" parent="world/Houses" unique_id=722145742]
+position = Vector2(998, 172)
+collision_layer = 2
+
+[node name="sprite2d" type="Sprite2D" parent="world/Houses/neighbourE" unique_id=2098189231]
 texture_filter = 1
-position = Vector2(987.00006, 168)
 scale = Vector2(1.3984373, 1.34375)
 texture = ExtResource("8_u4arb")
+metadata/_edit_lock_ = true
 
-[node name="neighbourF" type="Sprite2D" parent="world/Houses" unique_id=2096389348]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="world/Houses/neighbourE" unique_id=318127041]
+position = Vector2(1, -2.3125)
+shape = SubResource("RectangleShape2D_b0eaf")
+metadata/_edit_lock_ = true
+
+[node name="neighbourF" type="StaticBody2D" parent="world/Houses" unique_id=377498842]
+position = Vector2(203, 174)
+collision_layer = 2
+
+[node name="sprite2d" type="Sprite2D" parent="world/Houses/neighbourF" unique_id=169111624]
 texture_filter = 1
-position = Vector2(199, 158.99997)
 scale = Vector2(1.3984373, 1.34375)
 texture = ExtResource("9_icc4n")
+metadata/_edit_lock_ = true
 
-[node name="neighbourF2" type="Sprite2D" parent="world/Houses" unique_id=614372833]
-texture_filter = 1
-position = Vector2(690, -90.00003)
-scale = Vector2(1.3984373, 1.34375)
-texture = ExtResource("9_icc4n")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="world/Houses/neighbourF" unique_id=1805092057]
+position = Vector2(1, -2.5)
+shape = SubResource("RectangleShape2D_b0eaf")
+metadata/_edit_lock_ = true
 
-[node name="Store" type="Sprite2D" parent="world/Houses" unique_id=1433187669]
-texture_filter = 1
-position = Vector2(203, 348)
-scale = Vector2(1.4631075, 1.3950891)
-texture = ExtResource("10_5q1rr")
+[node name="Chapel" type="StaticBody2D" parent="world/Houses" unique_id=1673527676]
+position = Vector2(996, 363)
+collision_layer = 2
 
-[node name="Chapel" type="Sprite2D" parent="world/Houses" unique_id=1423746001]
+[node name="Sprite2d" type="Sprite2D" parent="world/Houses/Chapel" unique_id=1423746001]
 texture_filter = 1
-position = Vector2(992, 347)
 scale = Vector2(1.8359073, 1.7505579)
 texture = ExtResource("11_u4arb")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="world/Houses/Chapel" unique_id=1300879388]
+position = Vector2(4.5, 24.5)
+shape = SubResource("RectangleShape2D_b00ts")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="world/Houses/Chapel" unique_id=794100766]
+position = Vector2(4.5, -20)
+shape = SubResource("RectangleShape2D_2dnfj")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="world/Houses/Chapel" unique_id=1807372289]
+position = Vector2(4, -68)
+shape = SubResource("RectangleShape2D_ie20d")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="world/Houses/Chapel" unique_id=1239570178]
+position = Vector2(5, -76.5)
+shape = SubResource("RectangleShape2D_55swn")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="world/Houses/Chapel" unique_id=80514727]
+position = Vector2(5.5, -35)
+shape = SubResource("RectangleShape2D_0havn")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="world/Houses/Chapel" unique_id=1230301771]
+position = Vector2(4, 1)
+shape = SubResource("CircleShape2D_8m6oo")
+
+[node name="Store" type="StaticBody2D" parent="world/Houses" unique_id=78375854]
+position = Vector2(185, 367)
+collision_layer = 2
+
+[node name="sprite2d" type="Sprite2D" parent="world/Houses/Store" unique_id=1433187669]
+texture_filter = 1
+scale = Vector2(1.4631075, 1.3950891)
+texture = ExtResource("10_5q1rr")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="world/Houses/Store" unique_id=132746913]
+position = Vector2(1, 1.5)
+shape = SubResource("RectangleShape2D_uutfq")
+metadata/_edit_lock_ = true
 
 [node name="Decorations" type="Node2D" parent="world" unique_id=580760718]
+position = Vector2(-1, 2)
 
 [node name="Jeepney" type="Node2D" parent="." unique_id=745014439]
 position = Vector2(-271, 52)
@@ -303,14 +467,16 @@ metadata/_edit_lock_ = true
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=917753552]
 position = Vector2(448, 65)
+collision_mask = 2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1475043445]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_55swn")
-animation = &"Left_Side_walk"
+animation = &"Front_walk"
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=863213148]
+position = Vector2(0.5, 8.5)
 shape = SubResource("RectangleShape2D_ckatl")
 metadata/_edit_lock_ = true
 

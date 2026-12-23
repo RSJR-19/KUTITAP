@@ -16,20 +16,17 @@ extends Node2D
 func zoomCamera(camera: Camera2D, new_value:float, speed:float = 1.0) -> void:
 	var camera_tween = create_tween()
 	camera_tween.tween_property(camera, 'zoom', Vector2(new_value, new_value), speed).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	
 
-func _ready() -> void:
-	jeepney_camera.make_current()
-	jeepSprite.play('default')
-	player.hide()
-	objective_label.hide()
+func show_joystick() -> void:
+	joystick.show()
 	
-	await arrival_sequence()
-	print('finished')
+func hide_joystick() -> void:
+	joystick.hide()
 	
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var dir = Input.get_vector('left', 'right', 'up', 'down')
-	player.global_position += dir * 100 * delta
+	player.velocity = dir * 100
+	player.move_and_slide()
 	
 	if dir != Vector2.ZERO:
 		if abs(dir.x) > abs(dir.y):
@@ -45,6 +42,17 @@ func _process(delta: float) -> void:
 	else:
 		if isPlaying:
 			playerSprite.pause()
+
+func _ready() -> void:
+	hide_joystick()
+	jeepney_camera.make_current()
+	jeepSprite.play('default')
+	player.hide()
+	objective_label.hide()
+	
+	await arrival_sequence()
+	print('finished')
+
 	
 func arrival_sequence() -> void:
 	zoomCamera(jeepney_camera,5.0, 3.5)
@@ -78,6 +86,7 @@ func arrival_sequence() -> void:
 	playerSprite.pause()
 	jeepSprite.play()
 	isPlaying = true
+	show_joystick()
 	
 	var jeepney_out_tween = create_tween()
 	
