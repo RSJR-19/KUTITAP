@@ -25,7 +25,7 @@ func hide_joystick() -> void:
 	
 func _process(_delta: float) -> void:
 	var dir = Input.get_vector('left', 'right', 'up', 'down')
-	player.velocity = dir * 100
+	player.velocity = dir * 150
 	player.move_and_slide()
 	
 	if dir != Vector2.ZERO:
@@ -74,7 +74,7 @@ func arrival_sequence() -> void:
 	await get_tree().create_timer(1.2).timeout
 	
 	playerSprite.play("Front_walk")
-	zoomCamera(player_camera, 4)
+	zoomCamera(player_camera, 3)
 	var player_tween = create_tween()
 	
 	player_tween.set_trans(Tween.TRANS_SINE)

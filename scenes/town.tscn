@@ -545,6 +545,7 @@ shape = SubResource("RectangleShape2D_ckatl")
 metadata/_edit_lock_ = true
 
 [node name="PlayerCam" type="Camera2D" parent="Player" unique_id=980005853]
+position = Vector2(-2, -33)
 zoom = Vector2(5, 5)
 limit_enabled = false
 limit_left = 36
