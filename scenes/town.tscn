@@ -223,9 +223,21 @@ position = Vector2(675, 565)
 scale = Vector2(1.3984373, 1.34375)
 texture = ExtResource("4_1jyyf")
 
+[node name="neighbourA2" type="Sprite2D" parent="world/Houses" unique_id=367045378]
+texture_filter = 1
+position = Vector2(454.00006, -89.00006)
+scale = Vector2(1.3984373, 1.34375)
+texture = ExtResource("4_1jyyf")
+
 [node name="neighbourB" type="Sprite2D" parent="world/Houses" unique_id=1068909480]
 texture_filter = 1
 position = Vector2(1003.00006, 563)
+scale = Vector2(1.3984373, 1.34375)
+texture = ExtResource("5_v3ani")
+
+[node name="neighbourB2" type="Sprite2D" parent="world/Houses" unique_id=389485646]
+texture_filter = 1
+position = Vector2(201.00006, -91.00006)
 scale = Vector2(1.3984373, 1.34375)
 texture = ExtResource("5_v3ani")
 
@@ -253,6 +265,12 @@ position = Vector2(199, 158.99997)
 scale = Vector2(1.3984373, 1.34375)
 texture = ExtResource("9_icc4n")
 
+[node name="neighbourF2" type="Sprite2D" parent="world/Houses" unique_id=614372833]
+texture_filter = 1
+position = Vector2(690, -90.00003)
+scale = Vector2(1.3984373, 1.34375)
+texture = ExtResource("9_icc4n")
+
 [node name="Store" type="Sprite2D" parent="world/Houses" unique_id=1433187669]
 texture_filter = 1
 position = Vector2(203, 348)
@@ -268,7 +286,7 @@ texture = ExtResource("11_u4arb")
 [node name="Decorations" type="Node2D" parent="world" unique_id=580760718]
 
 [node name="Jeepney" type="Node2D" parent="." unique_id=745014439]
-position = Vector2(-404, 44)
+position = Vector2(-271, 52)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Jeepney" unique_id=1414449541]
 texture_filter = 1
@@ -279,8 +297,9 @@ metadata/_edit_lock_ = true
 
 [node name="JeepneyCamera" type="Camera2D" parent="Jeepney" unique_id=460028464]
 position = Vector2(8, -6)
-zoom = Vector2(3.5, 3.5)
+zoom = Vector2(2.5, 2.5)
 limit_left = -9999997
+metadata/_edit_lock_ = true
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=917753552]
 position = Vector2(448, 65)
