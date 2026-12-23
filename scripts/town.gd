@@ -61,7 +61,7 @@ func arrival_sequence() -> void:
 	jeep_tween.set_trans(Tween.TRANS_SINE)
 	jeep_tween.set_ease(Tween.EASE_OUT)
 	
-	jeep_tween.tween_property(jeep, 'global_position', jeepney_stop.global_position, 3.0)
+	jeep_tween.tween_property(jeep, 'global_position', jeepney_stop.global_position, 2.5)
 	
 	await jeep_tween.finished
 	jeepSprite.pause()
@@ -74,7 +74,7 @@ func arrival_sequence() -> void:
 	await get_tree().create_timer(1.2).timeout
 	
 	playerSprite.play("Front_walk")
-	zoomCamera(player_camera, 2.25)
+	zoomCamera(player_camera, 4)
 	var player_tween = create_tween()
 	
 	player_tween.set_trans(Tween.TRANS_SINE)
