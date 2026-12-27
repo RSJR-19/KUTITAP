@@ -18,8 +18,15 @@ extends Node2D
 
 @onready var speechDialogBox = $UI/DialogBox
 @onready var speechDialogLabel = $UI/DialogBox/TextureRect/VBoxContainer/DialogLabel
+@onready var interactBtn = $UI/InteractBtn
+@onready var nextDialogBtn = $UI/DialogBox/nextDialogBtn
 
 @onready var normal_cam = 4
+
+@onready var isGoingHome = true
+@onready var goingRoadCheck = false
+
+@onready var movementStop = false
 
 func zoomCamera(camera: Camera2D, new_value:float, speed:float = 1.0) -> void:
 	var camera_tween = create_tween()
@@ -43,35 +50,38 @@ func show_speech(speech: String) -> void:
 	speechDialogLabel.text = speech
 	speechDialogLabel.visible_ratio = 0.0
 	var text_tween = create_tween()
-	text_tween.tween_property(objectiveDialogLabel, 'visible_ratio', 1.0,speech.length() * 0.03)
+	text_tween.tween_property(speechDialogLabel, 'visible_ratio', 1.0,speech.length() * 0.03)
 	
 func _process(_delta: float) -> void:
-	var dir = Input.get_vector('left', 'right', 'up', 'down')
-	player.velocity = dir * 150
-	player.move_and_slide()
-	
-	if dir != Vector2.ZERO:
-		if abs(dir.x) > abs(dir.y):
-			if (dir.x > 0):
-				playerSprite.play("Right_Side_walk")
+	if not movementStop:
+		var dir = Input.get_vector('left', 'right', 'up', 'down')
+		player.velocity = dir * 150
+		player.move_and_slide()
+		
+		if dir != Vector2.ZERO:
+			if abs(dir.x) > abs(dir.y):
+				if (dir.x > 0):
+					playerSprite.play("Right_Side_walk")
+				else:
+					playerSprite.play("Left_Side_walk")
 			else:
-				playerSprite.play("Left_Side_walk")
+				if (dir.y > 0):
+					playerSprite.play("Front_walk")
+				else:
+					playerSprite.play("Back_walk")
 		else:
-			if (dir.y > 0):
-				playerSprite.play("Front_walk")
-			else:
-				playerSprite.play("Back_walk")
-	else:
-		if isPlaying:
-			playerSprite.pause()
+			if isPlaying:
+				playerSprite.pause()
 
 func _ready() -> void:
 	hide_joystick()
 	jeepney_camera.make_current()
 	jeepSprite.play('default')
 	player.hide()
+
 	objectiveDialogBox.hide()
 	speechDialogBox.hide()
+	interactBtn.hide()
 
 	await arrival_sequence()
 	
@@ -108,9 +118,11 @@ func arrival_sequence() -> void:
 	playerSprite.pause()
 	jeepSprite.play()
 	isPlaying = true
+	goingRoadCheck = true
 	show_joystick()
 	
 	show_objective('OBJECTIVE:\nGo Home')
+	
 	
 	var jeepney_out_tween = create_tween()
 	
@@ -119,5 +131,13 @@ func arrival_sequence() -> void:
 	await jeepney_out_tween.finished
 	
 func _on_gate_area_body_entered(body: Node2D) -> void:
-	print("Interacted")
+	if goingRoadCheck:
+		joystick.hide()
+		objectiveDialogBox.hide()
+		show_speech("Mom would be angry")
+		movementStop = true
+		playerSprite.stop()
+		
 	
+func _on_next_dialog_btn_pressed() -> void:
+	print('hello')

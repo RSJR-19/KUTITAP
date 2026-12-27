@@ -257,6 +257,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ckatl"]
 size = Vector2(21, 15)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b0eaf"]
+bg_color = Color(0.6, 0.38431373, 0.13333334, 0)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f72b0"]
 size = Vector2(15, 562)
 
@@ -276,7 +279,7 @@ size = Vector2(1154, 31)
 size = Vector2(1154, 41.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s6ipg"]
-size = Vector2(97, 20)
+size = Vector2(97, 6)
 
 [node name="Town" type="Node2D" unique_id=1217306569]
 script = ExtResource("1_f2a5t")
@@ -626,6 +629,26 @@ horizontal_alignment = 1
 autowrap_mode = 3
 metadata/_edit_lock_ = true
 
+[node name="Label" type="Label" parent="UI/DialogBox" unique_id=348534943]
+layout_mode = 0
+offset_left = 804.0
+offset_top = 84.0
+offset_right = 913.0
+offset_bottom = 101.0
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.50980395, 0.23529412, 0.1882353, 1)
+theme_override_font_sizes/font_size = 12
+text = "(click to continue....)"
+
+[node name="nextDialogBtn" type="Button" parent="UI/DialogBox" unique_id=195972871]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_b0eaf")
+
 [node name="ObjectiveBox" type="Panel" parent="UI" unique_id=527953537]
 anchors_preset = 12
 anchor_top = 1.0
@@ -727,9 +750,10 @@ metadata/_edit_lock_ = true
 collision_layer = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/GateArea" unique_id=1769631157]
-position = Vector2(431.5, 140)
+position = Vector2(431.5, 133)
 shape = SubResource("RectangleShape2D_s6ipg")
 
 [connection signal="body_entered" from="world/Houses/Store/storeArea" to="." method="_on_store_area_body_entered"]
 [connection signal="body_exited" from="world/Houses/Store/storeArea" to="." method="_on_store_area_body_exited"]
+[connection signal="pressed" from="UI/DialogBox/nextDialogBtn" to="." method="_on_next_dialog_btn_pressed"]
 [connection signal="body_entered" from="Interactions/GateArea" to="." method="_on_gate_area_body_entered"]
