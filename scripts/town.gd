@@ -13,6 +13,8 @@ extends Node2D
 @onready var joystick = $UI/Joystick
 @onready var isPlaying = false
 
+@onready var normal_cam = 4
+
 func zoomCamera(camera: Camera2D, new_value:float, speed:float = 1.0) -> void:
 	var camera_tween = create_tween()
 	camera_tween.tween_property(camera, 'zoom', Vector2(new_value, new_value), speed).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -74,7 +76,7 @@ func arrival_sequence() -> void:
 	await get_tree().create_timer(1.2).timeout
 	
 	playerSprite.play("Front_walk")
-	zoomCamera(player_camera, 3)
+	zoomCamera(player_camera, normal_cam)
 	var player_tween = create_tween()
 	
 	player_tween.set_trans(Tween.TRANS_SINE)
@@ -94,9 +96,6 @@ func arrival_sequence() -> void:
 	
 	await jeepney_out_tween.finished
 	
-	
-	
-	
-	
-	
+func _on_gate_area_body_entered(body: Node2D) -> void:
+	print("Interacted")
 	

@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://gvvm2gjehcua" path="res://assets/Chapel.png" id="11_u4arb"]
 [ext_resource type="Texture2D" uid="uid://djayrqqoaryyy" path="res://assets/jeep_overworld_sheet.png" id="12_icc4n"]
 [ext_resource type="Texture2D" uid="uid://su6tmal4kxfp" path="res://assets/KID_SPRITESHEET.png" id="13_icc4n"]
+[ext_resource type="Texture2D" uid="uid://bu61shc36ckpe" path="res://assets/dialogue.png" id="14_b0eaf"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a51mt"]
 texture = ExtResource("2_icc4n")
@@ -78,6 +79,9 @@ b = Vector2(1, -75)
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_b00ts"]
 a = Vector2(0, -76)
 b = Vector2(69, -39)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8qite"]
+size = Vector2(100, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b0eaf"]
 atlas = ExtResource("12_icc4n")
@@ -266,7 +270,13 @@ size = Vector2(688.5, 31.5)
 size = Vector2(14, 552.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qflhy"]
-size = Vector2(1164, 31)
+size = Vector2(1154, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g57c0"]
+size = Vector2(1154, 41.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s6ipg"]
+size = Vector2(97, 20)
 
 [node name="Town" type="Node2D" unique_id=1217306569]
 script = ExtResource("1_f2a5t")
@@ -510,6 +520,14 @@ shape = SubResource("SegmentShape2D_uutfq")
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="world/Houses/Store" unique_id=955049235]
 shape = SubResource("SegmentShape2D_b00ts")
 
+[node name="storeArea" type="Area2D" parent="world/Houses/Store" unique_id=694385730]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="world/Houses/Store/storeArea" unique_id=1873012368]
+position = Vector2(34, 82)
+shape = SubResource("RectangleShape2D_8qite")
+metadata/_edit_lock_ = true
+
 [node name="Decorations" type="Node2D" parent="world" unique_id=580760718]
 position = Vector2(-1, 2)
 
@@ -545,7 +563,7 @@ shape = SubResource("RectangleShape2D_ckatl")
 metadata/_edit_lock_ = true
 
 [node name="PlayerCam" type="Camera2D" parent="Player" unique_id=980005853]
-position = Vector2(-2, -33)
+position = Vector2(1, -9)
 zoom = Vector2(5, 5)
 limit_enabled = false
 limit_left = 36
@@ -556,6 +574,33 @@ position_smoothing_enabled = true
 metadata/_edit_lock_ = true
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1268925836]
+
+[node name="CenterContainer" type="CenterContainer" parent="UI" unique_id=320259236]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="Panel" type="Panel" parent="UI/CenterContainer" unique_id=1610878214]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="UI/CenterContainer/Panel" unique_id=1081589432]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -290.0
+offset_top = 31.0
+offset_right = 179.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("14_b0eaf")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="ObjectiveLabel" type="Label" parent="UI" unique_id=1607665453]
 offset_right = 40.0
@@ -572,6 +617,83 @@ action_left = &"left"
 action_right = &"right"
 action_up = &"up"
 action_down = &"down"
+
+[node name="DialogBox" type="Panel" parent="UI" unique_id=552343751]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 174.0
+offset_top = -154.0
+offset_right = -165.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="UI/DialogBox" unique_id=1030343970]
+texture_filter = 1
+layout_mode = 0
+offset_right = 938.0
+offset_bottom = 110.0
+texture = ExtResource("14_b0eaf")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/DialogBox/TextureRect" unique_id=669481966]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 20.0
+offset_right = 904.0
+offset_bottom = 89.0
+metadata/_edit_lock_ = true
+
+[node name="DialogLabel" type="Label" parent="UI/DialogBox/TextureRect/VBoxContainer" unique_id=252437080]
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14117648, 0.08627451, 0.078431375, 1)
+theme_override_font_sizes/font_size = 20
+text = "OBJECTIVE:
+Go Home"
+autowrap_mode = 3
+metadata/_edit_lock_ = true
+
+[node name="ObjectiveBox" type="Panel" parent="UI" unique_id=527953537]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 160.0
+offset_top = -699.0
+offset_right = -179.0
+offset_bottom = -589.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="UI/ObjectiveBox" unique_id=2083803899]
+texture_filter = 1
+layout_mode = 0
+offset_right = 938.0
+offset_bottom = 110.0
+texture = ExtResource("14_b0eaf")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/ObjectiveBox/TextureRect" unique_id=462460885]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 20.0
+offset_right = 904.0
+offset_bottom = 93.0
+metadata/_edit_lock_ = true
+
+[node name="ObjectiveLabel" type="Label" parent="UI/ObjectiveBox/TextureRect/VBoxContainer" unique_id=1939774705]
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14117648, 0.08627451, 0.078431375, 1)
+theme_override_font_sizes/font_size = 20
+text = "OBJECTIVE:
+Go Home"
+horizontal_alignment = 1
+autowrap_mode = 3
+metadata/_edit_lock_ = true
 
 [node name="PlayerLanding" type="Marker2D" parent="." unique_id=513638735]
 position = Vector2(447, 161)
@@ -614,3 +736,21 @@ shape = SubResource("RectangleShape2D_uvrjk")
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="Walls/StaticBody2D" unique_id=105765295]
 position = Vector2(585, 672.5)
 shape = SubResource("RectangleShape2D_qflhy")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Walls/StaticBody2D" unique_id=1830869027]
+position = Vector2(591, 108.25)
+shape = SubResource("RectangleShape2D_g57c0")
+metadata/_edit_lock_ = true
+
+[node name="Interactions" type="Node2D" parent="." unique_id=656874081]
+
+[node name="GateArea" type="Area2D" parent="Interactions" unique_id=1389525733]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/GateArea" unique_id=1769631157]
+position = Vector2(431.5, 140)
+shape = SubResource("RectangleShape2D_s6ipg")
+
+[connection signal="body_entered" from="world/Houses/Store/storeArea" to="." method="_on_store_area_body_entered"]
+[connection signal="body_exited" from="world/Houses/Store/storeArea" to="." method="_on_store_area_body_exited"]
+[connection signal="body_entered" from="Interactions/GateArea" to="." method="_on_gate_area_body_entered"]
