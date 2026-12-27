@@ -575,37 +575,6 @@ metadata/_edit_lock_ = true
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1268925836]
 
-[node name="CenterContainer" type="CenterContainer" parent="UI" unique_id=320259236]
-visible = false
-anchors_preset = 10
-anchor_right = 1.0
-grow_horizontal = 2
-
-[node name="Panel" type="Panel" parent="UI/CenterContainer" unique_id=1610878214]
-layout_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="UI/CenterContainer/Panel" unique_id=1081589432]
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -290.0
-offset_top = 31.0
-offset_right = 179.0
-offset_bottom = 140.0
-grow_horizontal = 2
-grow_vertical = 0
-texture = ExtResource("14_b0eaf")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="ObjectiveLabel" type="Label" parent="UI" unique_id=1607665453]
-offset_right = 40.0
-offset_bottom = 23.0
-
 [node name="Joystick" type="VirtualJoystick" parent="UI" unique_id=969253013]
 offset_left = 114.0
 offset_top = 572.0
@@ -653,6 +622,7 @@ theme_override_colors/font_color = Color(0.14117648, 0.08627451, 0.078431375, 1)
 theme_override_font_sizes/font_size = 20
 text = "OBJECTIVE:
 Go Home"
+horizontal_alignment = 1
 autowrap_mode = 3
 metadata/_edit_lock_ = true
 
@@ -678,22 +648,31 @@ expand_mode = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/ObjectiveBox/TextureRect" unique_id=462460885]
 layout_mode = 0
-offset_left = 26.0
-offset_top = 20.0
-offset_right = 904.0
-offset_bottom = 93.0
+offset_left = 28.0
+offset_top = 15.0
+offset_right = 906.0
+offset_bottom = 90.0
 metadata/_edit_lock_ = true
 
 [node name="ObjectiveLabel" type="Label" parent="UI/ObjectiveBox/TextureRect/VBoxContainer" unique_id=1939774705]
 texture_filter = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.14117648, 0.08627451, 0.078431375, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 26
 text = "OBJECTIVE:
 Go Home"
 horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 3
-metadata/_edit_lock_ = true
+
+[node name="InteractBtn" type="Button" parent="UI" unique_id=1119438762]
+offset_left = 1124.0
+offset_top = 556.0
+offset_right = 1245.0
+offset_bottom = 669.0
+theme_override_colors/font_color = Color(0.39434212, 0.8745098, 0.11312968, 1)
+theme_override_colors/icon_normal_color = Color(1, 0.42360872, 0.3156892, 1)
+text = "A"
 
 [node name="PlayerLanding" type="Marker2D" parent="." unique_id=513638735]
 position = Vector2(447, 161)

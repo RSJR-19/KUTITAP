@@ -13,6 +13,12 @@ extends Node2D
 @onready var joystick = $UI/Joystick
 @onready var isPlaying = false
 
+@onready var objectiveDialogBox = $UI/ObjectiveBox
+@onready var objectiveDialogLabel = $UI/ObjectiveBox/TextureRect/VBoxContainer/ObjectiveLabel
+
+@onready var speechDialogBox = $UI/DialogBox
+@onready var speechDialogLabel = $UI/DialogBox/TextureRect/VBoxContainer/DialogLabel
+
 @onready var normal_cam = 4
 
 func zoomCamera(camera: Camera2D, new_value:float, speed:float = 1.0) -> void:
@@ -24,6 +30,20 @@ func show_joystick() -> void:
 	
 func hide_joystick() -> void:
 	joystick.hide()
+	
+func show_objective(objective: String) -> void:
+	objectiveDialogBox.show()
+	objectiveDialogLabel.text = objective
+	objectiveDialogLabel.visible_ratio = 0.0
+	var text_tween = create_tween()
+	text_tween.tween_property(objectiveDialogLabel, 'visible_ratio', 1.0, objective.length() * 0.03)
+	
+func show_speech(speech: String) -> void:
+	speechDialogBox.show()
+	speechDialogLabel.text = speech
+	speechDialogLabel.visible_ratio = 0.0
+	var text_tween = create_tween()
+	text_tween.tween_property(objectiveDialogLabel, 'visible_ratio', 1.0,speech.length() * 0.03)
 	
 func _process(_delta: float) -> void:
 	var dir = Input.get_vector('left', 'right', 'up', 'down')
@@ -50,11 +70,11 @@ func _ready() -> void:
 	jeepney_camera.make_current()
 	jeepSprite.play('default')
 	player.hide()
-	objective_label.hide()
-	
-	await arrival_sequence()
-	print('finished')
+	objectiveDialogBox.hide()
+	speechDialogBox.hide()
 
+	await arrival_sequence()
+	show_objective('OBJECTIVE:\nGo Home')
 	
 func arrival_sequence() -> void:
 	zoomCamera(jeepney_camera,5.0, 3.5)
