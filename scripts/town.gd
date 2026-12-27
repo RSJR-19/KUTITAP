@@ -74,7 +74,7 @@ func _ready() -> void:
 	speechDialogBox.hide()
 
 	await arrival_sequence()
-	show_objective('OBJECTIVE:\nGo Home')
+	
 	
 func arrival_sequence() -> void:
 	zoomCamera(jeepney_camera,5.0, 3.5)
@@ -109,6 +109,8 @@ func arrival_sequence() -> void:
 	jeepSprite.play()
 	isPlaying = true
 	show_joystick()
+	
+	show_objective('OBJECTIVE:\nGo Home')
 	
 	var jeepney_out_tween = create_tween()
 	
