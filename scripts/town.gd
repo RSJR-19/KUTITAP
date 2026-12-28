@@ -28,6 +28,9 @@ extends Node2D
 
 @onready var movementStop = false
 
+@onready var dialogArray = []
+@onready var dialogCounter = 0
+
 func zoomCamera(camera: Camera2D, new_value:float, speed:float = 1.0) -> void:
 	var camera_tween = create_tween()
 	camera_tween.tween_property(camera, 'zoom', Vector2(new_value, new_value), speed).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -134,10 +137,28 @@ func _on_gate_area_body_entered(body: Node2D) -> void:
 	if goingRoadCheck:
 		joystick.hide()
 		objectiveDialogBox.hide()
-		show_speech("Mom would be angry")
 		movementStop = true
 		playerSprite.stop()
+		dialogArray = ['Mom would be angry']
+		await checkDialog()
+		print('hello')
+		
 		
 	
 func _on_next_dialog_btn_pressed() -> void:
-	print('hello')
+	checkDialog()
+
+
+func checkDialog():
+	if dialogCounter < len(dialogArray):
+		show_speech(dialogArray[dialogCounter])
+		dialogCounter += 1
+	
+	else:
+		dialogCounter = 0
+		dialogArray = []
+		return 
+	
+	
+	
+	
