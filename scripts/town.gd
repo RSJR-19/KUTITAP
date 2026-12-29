@@ -31,6 +31,8 @@ extends Node2D
 @onready var dialogArray = []
 @onready var dialogCounter = 0
 
+signal dialogue_finished
+
 func zoomCamera(camera: Camera2D, new_value:float, speed:float = 1.0) -> void:
 	var camera_tween = create_tween()
 	camera_tween.tween_property(camera, 'zoom', Vector2(new_value, new_value), speed).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -39,6 +41,12 @@ func show_joystick() -> void:
 	joystick.show()
 	
 func hide_joystick() -> void:
+	Input.action_release("left")
+	Input.action_release("right")
+	Input.action_release("up")
+	Input.action_release("down")
+
+	player.velocity = Vector2.ZERO
 	joystick.hide()
 	
 func show_objective(objective: String) -> void:
@@ -135,16 +143,24 @@ func arrival_sequence() -> void:
 	
 func _on_gate_area_body_entered(body: Node2D) -> void:
 	if goingRoadCheck:
-		joystick.hide()
+		hide_joystick()
 		objectiveDialogBox.hide()
 		movementStop = true
 		playerSprite.stop()
 		dialogArray = ['Mom would be angry']
-		await checkDialog()
-		print('hello')
+		checkDialog()
+		await dialogue_finished
+		speechDialogBox.hide()
+		playerSprite.play("Front_walk")
+		var go_back_tween = create_tween()
+		var player_x = player.global_position[0]
+		var player_y = player.global_position[1]
+		go_back_tween.tween_property(player, "global_position", Vector2(player_x, player_y + 50), 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		await go_back_tween.finished
+		playerSprite.stop()
+		joystick.show()
+		movementStop = false
 		
-		
-	
 func _on_next_dialog_btn_pressed() -> void:
 	checkDialog()
 
@@ -157,6 +173,7 @@ func checkDialog():
 	else:
 		dialogCounter = 0
 		dialogArray = []
+		dialogue_finished.emit()
 		return 
 	
 	
