@@ -31,6 +31,12 @@ extends Node2D
 @onready var dialogArray = []
 @onready var dialogCounter = 0
 
+@onready var currDay = 1
+
+@onready var currArea = ""
+
+@onready var neighborFCam: Camera2D = $world/Houses/neighbourF/neighborFCamera
+
 signal dialogue_finished
 
 func zoomCamera(camera: Camera2D, new_value:float, speed:float = 1.0) -> void:
@@ -166,6 +172,9 @@ func _on_next_dialog_btn_pressed() -> void:
 
 
 func checkDialog():
+	objectiveDialogBox.hide()
+	interactBtn.hide()
+	hide_joystick()
 	if dialogCounter < len(dialogArray):
 		show_speech(dialogArray[dialogCounter])
 		dialogCounter += 1
@@ -174,8 +183,58 @@ func checkDialog():
 		dialogCounter = 0
 		dialogArray = []
 		dialogue_finished.emit()
+		speechDialogBox.hide()
+		if objectiveDialogLabel.text:
+			objectiveDialogBox.show()
+		interactBtn.show()
+		show_joystick()
 		return 
 	
+func _on_neighbour_f_area_body_entered(body: Node2D) -> void:
+	interactBtn.show()
+	await dialogue_finished
+	player_camera.make_current()
+
+func _on_neighbour_f_area_body_exited(body: Node2D) -> void:
+	interactBtn.hide()
 	
+
+func _on_interact_btn_pressed() -> void:
+	if currDay == 1:
+		match currArea:
+			_:
+				dialogArray = ['This is not your house']
+				checkDialog()
+			
+			
+		
+		
 	
+func _on_neighbor_d_area_body_entered(body: Node2D) -> void:
+	interactBtn.show()
+	await dialogue_finished
+	player_camera.make_current()
+
+
+
+func _on_neighbor_d_area_body_exited(body: Node2D) -> void:
+	interactBtn.hide()
+
+
+func _on_neighbor_e_area_body_entered(body: Node2D) -> void:
+	interactBtn.show()
+	await dialogue_finished
+	player_camera.make_current()
+
+
+func _on_neighbor_e_area_body_exited(body: Node2D) -> void:
+	interactBtn.hide()
+
+
+func _on_neighbor_c_area_body_entered(body: Node2D) -> void:
+	interactBtn.show()
+	await dialogue_finished
+	player_camera.make_current()
 	
+func _on_neighbor_c_area_body_exited(body: Node2D) -> void:
+	interactBtn.hide()
